@@ -1,0 +1,21 @@
+{
+  "name": "intentproof",
+  "version": "1.0.0",
+  "description": "Semantic Pre-Signing Firewall for AI Agents & Web3 Treasuries on Base & Solana",
+  "type": "module",
+  "main": "src/firewall.js",
+  "scripts": {
+    "test": "node --test test/firewall.test.js"
+  },
+  "keywords": [
+    "web3",
+    "security",
+    "ai-agents",
+    "solana",
+    "base",
+    "x402",
+    "siwx",
+    "firewall"
+  ],
+  "license": "MIT"
+}

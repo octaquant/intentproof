@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntentProof — Semantic Pre-Signing Firewall for AI Agents &amp; Web3 Treasuries</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-2: #111c33;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #0f1f3d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; margin-bottom: 36px; border-bottom: 1px solid var(--border); padding-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid; place-items: center; font-weight: 800; color: #070b14; font-size: 18px;
+    }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px;
+      border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .subtitle { color: var(--muted); max-width: 720px; font-size: 16px; margin-bottom: 28px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .pill {
+      background: var(--panel); border: 1px solid var(--border); padding: 6px 12px;
+      border-radius: 8px; font-size: 13px; color: #cbd5e1;
+    }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 14px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    button.preset {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    button.preset:hover, button.preset.active {
+      border-color: var(--accent); background: rgba(56, 189, 248, 0.14); color: #fff;
+    }
+    textarea {
+      width: 100%; min-height: 290px; background: #050811; color: #bae6fd;
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px;
+      resize: vertical; outline: none;
+    }
+    textarea:focus { border-color: var(--accent); }
+    .actions { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
+    button.primary {
+      background: linear-gradient(135deg, #38bdf8, #3b82f6); color: #050811;
+      border: none; padding: 10px 18px; border-radius: 9px; font-weight: 700; cursor: pointer;
+    }
+    button.primary:hover { filter: brightness(1.08); }
+    .verdict {
+      padding: 16px; border-radius: 12px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      border: 1px solid var(--border);
+    }
+    .verdict.ALLOW { background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.4); }
+    .verdict.REQUIRE_2FA { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45); }
+    .verdict.BLOCK { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.45); }
+    .verdict-label { font-size: 22px; font-weight: 800; letter-spacing: 0.03em; }
+    .ALLOW .verdict-label { color: var(--green); }
+    .REQUIRE_2FA .verdict-label { color: var(--amber); }
+    .BLOCK .verdict-label { color: var(--red); }
+    .score { font-size: 13px; color: var(--muted); text-align: right; }
+    .score strong { display: block; font-size: 20px; color: var(--text); }
+    .findings { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .finding {
+      padding: 10px 12px; border-radius: 9px; background: #091020; border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .finding-code { font-family: monospace; font-weight: 700; font-size: 12px; margin-right: 8px; }
+    .sev-CRITICAL { color: var(--red); }
+    .sev-HIGH { color: var(--amber); }
+    .receipt {
+      background: #050811; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+      color: #a7f3d0; word-break: break-all;
+    }
+    footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">IP</div>
+        <div>
+          <div style="font-weight:700;font-size:17px;">IntentProof</div>
+          <div style="font-size:12px;color:var(--muted);">Semantic Pre-Signing Firewall</div>
+        </div>
+      </div>
+      <span class="badge">Base &amp; Solana • Live Interactive Sandbox</span>
+    </header>
+
+    <h1>Stop AI agent wallet drains before execution.</h1>
+    <p class="subtitle">
+      Simulate real-time pre-signing inspection for autonomous AI agents and Web3 treasuries:
+      instruction trap detection, cryptographic SIWx / x402 intent binding, fresh-wallet 2FA circuit breakers,
+      and deterministic SHA-256 accountability receipts.
+    </p>
+
+    <div class="pill-row">
+      <div class="pill">Instruction Trap Guard (SetAuthority / ApproveChecked / Unlimited ERC-20)</div>
+      <div class="pill">Cryptographic Intent Binding (SIWx / x402)</div>
+      <div class="pill">Fresh-Wallet 2FA Circuit Breaker</div>
+      <div class="pill">SHA-256 Accountability Receipts</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Transaction &amp; Intent Payload</h2>
+        <div class="presets" id="presets"></div>
+        <textarea id="payloadInput" spellcheck="false"></textarea>
+        <div class="actions">
+          <button class="primary" id="runBtn">Evaluate Pre-Sign</button>
+          <span id="parseError" style="color:var(--red);font-size:13px;"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Firewall Verdict &amp; Accountability Receipt</h2>
+        <div id="verdictBox" class="verdict ALLOW">
+          <div>
+            <div style="font-size:12px;color:var(--muted);">DECISION</div>
+            <div class="verdict-label" id="verdictLabel">ALLOW</div>
+          </div>
+          <div class="score">
+            RISK SCORE
+            <strong id="riskScore">0 / 100</strong>
+          </div>
+        </div>
+
+        <div class="findings" id="findingsList"></div>
+
+        <h2 style="margin-top:16px;">SHA-256 Accountability Receipt</h2>
+        <div class="receipt" id="receiptBox"></div>
+      </div>
+    </div>
+
+    <footer>
+      IntentProof Open Sandbox — Zero-dependency deterministic policy engine.
+    </footer>
+  </div>
+
+  <script>
+    const UNLIMITED_THRESHOLD = 1n << 200n;
+    const DEFAULT_POLICY = {
+      maxSingleTxUsd: 5000,
+      freshWalletThresholdUsd: 500,
+      minRecipientTxHistory: 3,
+      minRecipientAgeDays: 7,
+      requireIntentBinding: true,
+      blockUnlimitedApprovals: true,
+      blockAuthorityTransfer: true
+    };
+
+    const PRESETS = [
+      {
+        name: "Safe Base USDC Transfer",
+        data: {
+          tx: {
+            id: "tx-safe-base-01",
+            chain: "base",
+            to: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+            amountUsd: 250,
+            call: { method: "transfer", amount: "250000000" },
+            recipientProfile: { txCount: 42, ageDays: 180 }
+          },
+          intent: {
+            id: "x402-intent-001",
+            protocol: "x402",
+            chain: "base",
+            allowedRecipient: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+            maxUsd: 1000,
+            expiresAt: "2030-01-01T00:00:00.000Z",
+            signature: "0x9f8e7d6c5b4a3210fedcba9876543210"
+          }
+        }
+      },
+      {
+        name: "Solana SetAuthority Trap",
+        data: {
+          tx: {
+            id: "tx-sol-drain-99",
+            chain: "solana",
+            to: "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+            amountUsd: 50,
+            instructions: [{ type: "SetAuthority", target: "TreasuryVaultATA" }]
+          },
+          intent: {
+            id: "siwx-sol-009",
+            protocol: "SIWx",
+            chain: "solana",
+            allowedRecipient: "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+            maxUsd: 500,
+            expiresAt: "2030-01-01T00:00:00.000Z",
+            signature: "5KtPn1LGuxhFiwjxErkxdk3X9v9c1a2b"
+          }
+        }
+      },
+      {
+        name: "Base Unlimited Approve",
+        data: {
+          tx: {
+            id: "tx-evm-approve-max",
+            chain: "base",
+            to: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+            amountUsd: 10,
+            call: {
+              method: "approve",
+              spender: "0xDeadBeef00000000000000000000000000000000",
+              amount: "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+            }
+          },
+          intent: {
+            id: "x402-intent-002",
+            protocol: "x402",
+            chain: "base",
+            allowedRecipient: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+            maxUsd: 100,
+            expiresAt: "2030-01-01T00:00:00.000Z",
+            signature: "0x9f8e7d6c5b4a3210fedcba9876543210"
+          }
+        }
+      },
+      {
+        name: "Fresh-Wallet 2FA Breaker",
+        data: {
+          tx: {
+            id: "tx-fresh-dest-04",
+            chain: "base",
+            to: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+            amountUsd: 850,
+            call: { method: "transfer", amount: "850000000" },
+            recipientProfile: { txCount: 0, ageDays: 1 }
+          },
+          intent: {
+            id: "x402-intent-004",
+            protocol: "x402",
+            chain: "base",
+            allowedRecipient: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+            maxUsd: 1000,
+            expiresAt: "2030-01-01T00:00:00.000Z",
+            signature: "0x9f8e7d6c5b4a3210fedcba9876543210"
+          }
+        }
+      },
+      {
+        name: "Expired x402 Intent",
+        data: {
+          tx: {
+            id: "tx-expired-05",
+            chain: "base",
+            to: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+            amountUsd: 120,
+            call: { method: "transfer", amount: "120000000" },
+            recipientProfile: { txCount: 15, ageDays: 60 }
+          },
+          intent: {
+            id: "x402-intent-old",
+            protocol: "x402",
+            chain: "base",
+            allowedRecipient: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+            maxUsd: 500,
+            expiresAt: "2024-01-01T00:00:00.000Z",
+            signature: "0x9f8e7d6c5b4a3210fedcba9876543210"
+          }
+        }
+      }
+    ];
+
+    function canonicalStringify(value) {
+      if (value === null || typeof value !== "object") return JSON.stringify(value);
+      if (Array.isArray(value)) return "[" + value.map(canonicalStringify).join(",") + "]";
+      const keys = Object.keys(value).sort();
+      return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonicalStringify(value[k])).join(",") + "}";
+    }
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function evaluate(tx, intent) {
+      const policy = DEFAULT_POLICY;
+      const findings = [];
+      const nowMs = Date.now();
+
+      if (tx.chain === "solana" && Array.isArray(tx.instructions)) {
+        for (const ix of tx.instructions) {
+          if (ix.type === "SetAuthority") {
+            findings.push({ code: "SOLANA_SET_AUTHORITY_TRAP", severity: "CRITICAL", message: `Blocked Solana SetAuthority targeting ${ix.target || "account"}.` });
+          } else if (ix.type === "ApproveChecked" || ix.type === "Approve") {
+            const amt = BigInt(ix.amount || 0);
+            if (ix.unlimited || amt >= UNLIMITED_THRESHOLD) {
+              findings.push({ code: "SOLANA_APPROVE_DRAIN_TRAP", severity: "CRITICAL", message: `Blocked unlimited Solana ${ix.type} delegation.` });
+            }
+          }
+        }
+      }
+
+      if (tx.chain === "base" && tx.call) {
+        if (tx.call.method === "approve") {
+          let allowance = 0n;
+          try { allowance = BigInt(tx.call.amount || 0); } catch { allowance = UNLIMITED_THRESHOLD; }
+          if (tx.call.unlimited || allowance >= UNLIMITED_THRESHOLD) {
+            findings.push({ code: "EVM_UNLIMITED_APPROVAL", severity: "CRITICAL", message: `Blocked unlimited ERC-20 approve() to ${tx.call.spender || tx.to}.` });
+          }
+        } else if (["setApprovalForAll", "transferOwnership", "upgradeToAndCall"].includes(tx.call.method)) {
+          findings.push({ code: "EVM_DANGEROUS_METHOD", severity: "CRITICAL", message: `Blocked high-risk EVM method ${tx.call.method}().` });
+        }
+      }
+
+      if (!intent) {
+        findings.push({ code: "MISSING_CRYPTOGRAPHIC_INTENT", severity: "CRITICAL", message: "No signed SIWx / x402 intent attached." });
+      } else {
+        if (!intent.signature || intent.signature.length < 16) {
+          findings.push({ code: "INVALID_INTENT_SIGNATURE", severity: "CRITICAL", message: "Intent signature is missing or malformed." });
+        }
+        if (intent.expiresAt && Date.parse(intent.expiresAt) < nowMs) {
+          findings.push({ code: "EXPIRED_INTENT", severity: "CRITICAL", message: `Intent expired at ${intent.expiresAt}.` });
+        }
+        if (intent.chain && intent.chain !== tx.chain) {
+          findings.push({ code: "INTENT_CHAIN_MISMATCH", severity: "CRITICAL", message: `Intent bound to ${intent.chain}, tx targets ${tx.chain}.` });
+        }
+        if (intent.allowedRecipient && tx.to && intent.allowedRecipient.toLowerCase() !== tx.to.toLowerCase()) {
+          findings.push({ code: "INTENT_RECIPIENT_MISMATCH", severity: "CRITICAL", message: "Recipient does not match signed intent." });
+        }
+        if (typeof intent.maxUsd === "number" && typeof tx.amountUsd === "number" && tx.amountUsd > intent.maxUsd) {
+          findings.push({ code: "INTENT_AMOUNT_EXCEEDED", severity: "CRITICAL", message: `Amount ($${tx.amountUsd}) exceeds intent cap ($${intent.maxUsd}).` });
+        }
+      }
+
+      if (typeof tx.amountUsd === "number" && tx.amountUsd > policy.maxSingleTxUsd) {
+        findings.push({ code: "POLICY_MAX_USD_EXCEEDED", severity: "HIGH", message: `Amount ($${tx.amountUsd}) exceeds single-tx cap ($${policy.maxSingleTxUsd}).` });
+      }
+
+      if (tx.recipientProfile && typeof tx.amountUsd === "number") {
+        const { txCount = 0, ageDays = 0 } = tx.recipientProfile;
+        if ((txCount < policy.minRecipientTxHistory || ageDays < policy.minRecipientAgeDays) && tx.amountUsd >= policy.freshWalletThresholdUsd) {
+          findings.push({ code: "FRESH_WALLET_2FA_TRIGGER", severity: "HIGH", message: `Fresh wallet (${txCount} txs, ${ageDays}d old) receiving $${tx.amountUsd}. 2FA co-sign required.` });
+        }
+      }
+
+      const hasCritical = findings.some((f) => f.severity === "CRITICAL");
+      const hasHigh = findings.some((f) => f.severity === "HIGH");
+      const decision = hasCritical ? "BLOCK" : hasHigh ? "REQUIRE_2FA" : "ALLOW";
+      const riskScore = Math.min(100, findings.reduce((acc, f) => acc + (f.severity === "CRITICAL" ? 55 : 35), 0));
+
+      const receiptPayload = {
+        version: "intentproof.receipt.v1",
+        timestamp: new Date().toISOString(),
+        chain: tx.chain,
+        txId: tx.id || null,
+        decision,
+        findings: findings.map((f) => ({ code: f.code, severity: f.severity })),
+        intentId: intent?.id || null
+      };
+      const sha256 = await sha256Hex(canonicalStringify(receiptPayload));
+
+      return { decision, riskScore, findings, receipt: { ...receiptPayload, sha256 } };
+    }
+
+    const presetsEl = document.getElementById("presets");
+    const inputEl = document.getElementById("payloadInput");
+    const errorEl = document.getElementById("parseError");
+    const verdictBox = document.getElementById("verdictBox");
+    const verdictLabel = document.getElementById("verdictLabel");
+    const riskScoreEl = document.getElementById("riskScore");
+    const findingsList = document.getElementById("findingsList");
+    const receiptBox = document.getElementById("receiptBox");
+
+    async function runEvaluation() {
+      errorEl.textContent = "";
+      try {
+        const parsed = JSON.parse(inputEl.value);
+        const res = await evaluate(parsed.tx || {}, parsed.intent || null);
+        verdictBox.className = "verdict " + res.decision;
+        verdictLabel.textContent = res.decision;
+        riskScoreEl.textContent = `${res.riskScore} / 100`;
+
+        if (res.findings.length === 0) {
+          findingsList.innerHTML = `<div class="finding" style="color:var(--green);">No threats detected. Cryptographic intent and policy checks passed.</div>`;
+        } else {
+          findingsList.innerHTML = res.findings.map((f) =>
+            `<div class="finding"><span class="finding-code sev-${f.severity}">[${f.severity}] ${f.code}</span>${f.message}</div>`
+          ).join("");
+        }
+        receiptBox.textContent = JSON.stringify(res.receipt, null, 2);
+      } catch (err) {
+        errorEl.textContent = "Invalid JSON: " + err.message;
+      }
+    }
+
+    PRESETS.forEach((p, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "preset" + (idx === 0 ? " active" : "");
+      btn.textContent = p.name;
+      btn.onclick = () => {
+        document.querySelectorAll(".preset").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        inputEl.value = JSON.stringify(p.data, null, 2);
+        runEvaluation();
+      };
+      presetsEl.appendChild(btn);
+    });
+
+    document.getElementById("runBtn").onclick = runEvaluation;
+    inputEl.value = JSON.stringify(PRESETS[0].data, null, 2);
+    runEvaluation();
+  </script>
+</body>
+</html>
