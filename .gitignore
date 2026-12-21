@@ -1,3 +1,6 @@
 SALES-KIT.txt
 node_modules/
 .DS_Store
+leads/
+leads-*.json
+grants/
