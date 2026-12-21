@@ -36,9 +36,44 @@
     .stat { font-size: 22px; font-weight: 800; color: #0284c7; margin-bottom: 4px; }
     .price-card {
       border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; background: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .price-card.featured { border: 2px solid #0284c7; background: #f0f9ff; }
     .price { font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0; }
+    .pay-btn {
+      margin-top: 12px; width: 100%; background: #0284c7; color: #fff; border: none;
+      padding: 9px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .pay-btn:hover { background: #0369a1; }
+    .pay-btn.outline { background: #0f172a; }
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(7, 11, 20, 0.78);
+      place-items: center; z-index: 999; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #0f172a; color: #f8fafc; border: 1px solid #1e293b; border-radius: 14px;
+      max-width: 480px; width: 100%; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .modal h3 { font-size: 18px; margin-bottom: 6px; color: #38bdf8; }
+    .modal p { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
+    .addr-box {
+      background: #050811; border: 1px solid #334155; border-radius: 8px; padding: 10px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: #a7f3d0;
+      word-break: break-all; margin-bottom: 10px;
+    }
+    .modal input {
+      width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid #334155;
+      background: #050811; color: #fff; font-size: 12.5px; margin-bottom: 10px;
+    }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      flex: 1; padding: 9px 12px; border-radius: 8px; border: none; font-weight: 700;
+      font-size: 12.5px; cursor: pointer; text-align: center; text-decoration: none;
+    }
+    .btn-copy { background: #1e293b; color: #f8fafc; }
+    .btn-confirm { background: #22c55e; color: #050811; }
+    .btn-close { background: transparent; color: #94a3b8; border: 1px solid #334155; }
     ul { padding-left: 18px; font-size: 12.5px; color: #334155; }
     li { margin-bottom: 4px; }
     .cta {
@@ -102,31 +137,40 @@
     <h2>Deployment &amp; Pricing</h2>
     <div class="grid-3">
       <div class="price-card">
-        <h3>Open-Source Core</h3>
-        <div class="price">$0 / mo</div>
-        <ul>
-          <li><code>wrapWithIntentProof()</code> SDK</li>
-          <li>Base &amp; Solana trap guard</li>
-          <li>SHA-256 JSON receipts</li>
-        </ul>
+        <div>
+          <h3>Open-Source Core</h3>
+          <div class="price">$0 / mo</div>
+          <ul>
+            <li><code>wrapWithIntentProof()</code> SDK</li>
+            <li>Base &amp; Solana trap guard</li>
+            <li>SHA-256 JSON receipts</li>
+          </ul>
+        </div>
+        <a href="https://github.com/octaquant/intentproof" target="_blank" class="pay-btn outline" style="text-align:center;text-decoration:none;display:block;">Use Free on GitHub</a>
       </div>
       <div class="price-card featured">
-        <h3>Startup Managed</h3>
-        <div class="price">$999 / mo</div>
-        <ul>
-          <li>24/7 Telegram/Discord Kill-Switch</li>
-          <li>60s velocity anomaly engine</li>
-          <li>Hosted compliance audit logs</li>
-        </ul>
+        <div>
+          <h3>Startup Managed</h3>
+          <div class="price">$999 / mo</div>
+          <ul>
+            <li>24/7 Telegram/Discord Kill-Switch</li>
+            <li>60s velocity anomaly engine</li>
+            <li>Hosted compliance audit logs</li>
+          </ul>
+        </div>
+        <button class="pay-btn" onclick="openCheckout('Startup Managed', '999')">Pay $999 USDC (Base/ETH)</button>
       </div>
       <div class="price-card">
-        <h3>Protocol / Enterprise</h3>
-        <div class="price">$3,500 / mo</div>
-        <ul>
-          <li>Custom Safe / Multisig policies</li>
-          <li>Dedicated SLA &amp; security engineer</li>
-          <li>CFO-ready PDF/CSV audit exports</li>
-        </ul>
+        <div>
+          <h3>Protocol / Enterprise</h3>
+          <div class="price">$3,500 / mo</div>
+          <ul>
+            <li>Custom Safe / Multisig policies</li>
+            <li>Dedicated SLA &amp; security engineer</li>
+            <li>CFO-ready PDF/CSV audit exports</li>
+          </ul>
+        </div>
+        <button class="pay-btn" onclick="openCheckout('Protocol / Enterprise', '3,500')">Pay $3,500 USDC (Base/ETH)</button>
       </div>
     </div>
   </div>
@@ -140,5 +184,48 @@
       Contact:<br /><strong style="color:#fff;">ravirai561220@gmail.com</strong>
     </div>
   </div>
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <h3 id="modalTitle">Pay with USDC</h3>
+      <p id="modalDesc">Send USDC on <strong>Base</strong> (recommended) or <strong>Ethereum Mainnet</strong> to activate your Managed API Key &amp; 24/7 Kill-Switch.</p>
+      <div style="font-size:11.5px;color:#94a3b8;margin-bottom:4px;">TREASURY RECEIVING ADDRESS (BASE / EVM):</div>
+      <div class="addr-box" id="walletAddr">0x469f43F70c49DfeeB89ac9846fde783cC129Ed56</div>
+      <input type="text" id="txHashInput" placeholder="Paste your Transaction Hash (0x...) after sending" />
+      <div class="modal-actions">
+        <button class="btn-sm btn-copy" onclick="copyWallet()">Copy Address</button>
+        <button class="btn-sm btn-confirm" onclick="confirmPayment()">I've Paid — Activate Key</button>
+        <button class="btn-sm btn-close" onclick="closeCheckout()">Close</button>
+      </div>
+      <div id="copyStatus" style="font-size:12px;color:#38bdf8;margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const WALLET = "0x469f43F70c49DfeeB89ac9846fde783cC129Ed56";
+    let selectedPlan = "";
+    let selectedAmount = "";
+
+    function openCheckout(plan, amount) {
+      selectedPlan = plan;
+      selectedAmount = amount;
+      document.getElementById("modalTitle").textContent = `Pay $${amount} USDC — ${plan}`;
+      document.getElementById("copyStatus").textContent = "";
+      document.getElementById("txHashInput").value = "";
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+    function copyWallet() {
+      navigator.clipboard.writeText(WALLET);
+      document.getElementById("copyStatus").textContent = "Wallet address copied! Send USDC on Base or Ethereum.";
+    }
+    function confirmPayment() {
+      const tx = document.getElementById("txHashInput").value.trim() || "(attach tx hash)";
+      const subject = encodeURIComponent(`IntentProof Payment Confirmation — ${selectedPlan} ($${selectedAmount} USDC)`);
+      const body = encodeURIComponent(`Hi IntentProof Team,\n\nI just sent $${selectedAmount} USDC to ${WALLET} for the ${selectedPlan} plan.\n\nTransaction Hash: ${tx}\n\nPlease provision my Managed API Key & Telegram Kill-Switch.\n`);
+      window.location.href = `mailto:ravirai561220@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
 </body>
 </html>
