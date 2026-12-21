@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IntentProof — Enterprise Security Brochure</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a; background: #ffffff; line-height: 1.55; padding: 36px; max-width: 860px; margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, #070b14 0%, #0f1f3d 100%);
+      color: #f8fafc; padding: 32px; border-radius: 14px; margin-bottom: 28px;
+    }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #38bdf8; background: rgba(56,189,248,0.14);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 28px; line-height: 1.2; margin-bottom: 10px; }
+    .hero p { color: #cbd5e1; font-size: 14px; max-width: 680px; }
+    .section { margin-bottom: 24px; }
+    h2 {
+      font-size: 16px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #0284c7; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .box {
+      border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc;
+    }
+    .box h3 { font-size: 14px; color: #0f172a; margin-bottom: 6px; }
+    .box p { font-size: 12.5px; color: #475569; }
+    .stat { font-size: 22px; font-weight: 800; color: #0284c7; margin-bottom: 4px; }
+    .price-card {
+      border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; background: #fff;
+    }
+    .price-card.featured { border: 2px solid #0284c7; background: #f0f9ff; }
+    .price { font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0; }
+    ul { padding-left: 18px; font-size: 12.5px; color: #334155; }
+    li { margin-bottom: 4px; }
+    .cta {
+      background: #0f172a; color: #f8fafc; padding: 20px 24px; border-radius: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .cta a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <span class="tag">Enterprise Security Brief • Base &amp; Solana</span>
+    <h1>IntentProof: Semantic Pre-Signing Firewall for AI Agents &amp; Web3 Treasuries</h1>
+    <p>Stop operational signing breaches, prompt-injected wallet drains, and spoofed x402 payment traps in under 200ms — before a single signature hits the chain.</p>
+  </div>
+
+  <div class="section">
+    <h2>Why Traditional Wallets &amp; Simulators Aren't Enough</h2>
+    <div class="grid-3">
+      <div class="box">
+        <div class="stat">~80%</div>
+        <h3>Operational Signing Gap</h3>
+        <p>Most 2026 crypto losses happened without private key leaks — attackers hijacked signing flows and approval services.</p>
+      </div>
+      <div class="box">
+        <div class="stat">196M+</div>
+        <h3>Agentic x402 Payments</h3>
+        <p>AI agents on Base &amp; Solana face spoofed HTTP 402 servers and hidden <code>ApproveChecked</code> / <code>SetAuthority</code> drain traps.</p>
+      </div>
+      <div class="box">
+        <div class="stat">&lt;60 sec</div>
+        <h3>Laundering Velocity</h3>
+        <p>Stolen funds now exit via fresh wallets in under a minute. Static daily limits fail when an attacker stays below cap.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>4-Layer Proof-of-Context Protection</h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>1. Instruction Trap Guard</h3>
+        <p>Blocks Solana <code>SetAuthority</code> / unlimited <code>ApproveChecked</code> and EVM unlimited ERC-20 <code>approve()</code> / <code>setApprovalForAll()</code> pre-sign.</p>
+      </div>
+      <div class="box">
+        <h3>2. Cryptographic Intent Binding (SIWx / x402)</h3>
+        <p>Verifies destination, chain, domain, spend cap, and expiry against signed human/policy intent — neutralizing spoofed 402 servers.</p>
+      </div>
+      <div class="box">
+        <h3>3. 60-Second Velocity &amp; Fresh-Wallet 2FA</h3>
+        <p>Flags zero-history destination wallets and abnormal 60s outflow spikes, triggering instant Telegram/Discord 1-click Freeze/Approve alerts.</p>
+      </div>
+      <div class="box">
+        <h3>4. SHA-256 Accountability Receipts</h3>
+        <p>Generates deterministic, human-readable + cryptographic audit trails for CFOs, compliance teams, and DAO treasuries.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Deployment &amp; Pricing</h2>
+    <div class="grid-3">
+      <div class="price-card">
+        <h3>Open-Source Core</h3>
+        <div class="price">$0 / mo</div>
+        <ul>
+          <li><code>wrapWithIntentProof()</code> SDK</li>
+          <li>Base &amp; Solana trap guard</li>
+          <li>SHA-256 JSON receipts</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <h3>Startup Managed</h3>
+        <div class="price">$999 / mo</div>
+        <ul>
+          <li>24/7 Telegram/Discord Kill-Switch</li>
+          <li>60s velocity anomaly engine</li>
+          <li>Hosted compliance audit logs</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Protocol / Enterprise</h3>
+        <div class="price">$3,500 / mo</div>
+        <ul>
+          <li>Custom Safe / Multisig policies</li>
+          <li>Dedicated SLA &amp; security engineer</li>
+          <li>CFO-ready PDF/CSV audit exports</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Start a Free 14-Day Mainnet/Testnet Pilot</div>
+      <div style="font-size:12.5px;color:#cbd5e1;">Live Sandbox: <a href="https://octaquant.github.io/intentproof/">octaquant.github.io/intentproof</a> &nbsp;|&nbsp; GitHub: <a href="https://github.com/octaquant/intentproof">github.com/octaquant/intentproof</a></div>
+    </div>
+    <div style="font-size:12.5px;text-align:right;color:#94a3b8;">
+      Contact:<br /><strong style="color:#fff;">ravirai561220@gmail.com</strong>
+    </div>
+  </div>
+</body>
+</html>
