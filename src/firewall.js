@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { inspectThreatIntel } from "./threat-feed.js";
 
 const MAX_UINT256 = (1n << 256n) - 1n;
 const UNLIMITED_THRESHOLD = 1n << 200n;
@@ -81,6 +82,9 @@ export function evaluateTransaction(tx, intent = null, policyOverrides = {}) {
   const policy = { ...DEFAULT_POLICY, ...policyOverrides };
   const findings = [];
   const nowMs = tx.evaluatedAt ? Date.parse(tx.evaluatedAt) : Date.now();
+
+  // 0. Shared Threat Intel & Prompt-Injection Drift Detection
+  findings.push(...inspectThreatIntel(tx, intent));
 
   // 1. Instruction Trap Guard (Solana & EVM/Base)
   if (tx.chain === "solana" && Array.isArray(tx.instructions)) {
