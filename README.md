@@ -81,10 +81,11 @@ const result = await guardedClient.pay(paymentRequest, signedIntent);
 
 ---
 
-## Try It Live or Start a Free 14-Day Pilot
+## Try It Live, Start a Free 14-Day Pilot, or Earn 20% Recurring USDC
 
 - **Live Interactive Sandbox:** https://octaquant.github.io/intentproof/
-- **Enterprise Security Brochure:** https://octaquant.github.io/intentproof/brochure/IntentProof-Enterprise-Brochure.html
+- **Enterprise Security Brochure (with Direct USDC Checkout):** https://octaquant.github.io/intentproof/brochure/IntentProof-Enterprise-Brochure.html
+- **20% Recurring USDC Partner & Affiliate Program ($200–$700/mo per referral):** https://octaquant.github.io/intentproof/partners/
 - **Book a Free 14-Day Mainnet/Testnet Pilot:** `ravirai561220@gmail.com`
 
 If you find IntentProof useful, please ⭐ **star this repository** to support open-source Web3 & AI-agent security!
