@@ -1,5 +1,6 @@
 # IntentProof — Semantic Pre-Signing Firewall for AI Agents & Web3 Treasuries
 
+[![npm version](https://img.shields.io/npm/v/intentproof-firewall?style=for-the-badge&color=cb3837)](https://www.npmjs.com/package/intentproof-firewall)
 [![Live Sandbox](https://img.shields.io/badge/Live_Sandbox-octaquant.github.io%2Fintentproof-38bdf8?style=for-the-badge)](https://octaquant.github.io/intentproof/)
 [![Open Standard](https://img.shields.io/badge/Open_Spec-SPEC.md_v1.0-8b5cf6?style=for-the-badge)](./SPEC.md)
 [![Enterprise Brochure](https://img.shields.io/badge/Enterprise_Brochure-PDF%2FHTML-0284c7?style=for-the-badge)](https://octaquant.github.io/intentproof/brochure/IntentProof-Enterprise-Brochure.html)
