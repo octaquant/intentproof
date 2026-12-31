@@ -50,6 +50,12 @@ flowchart LR
 ## Quick Start
 
 ```bash
+npm install intentproof-firewall
+```
+
+Or run from source:
+
+```bash
 git clone https://github.com/octaquant/intentproof.git
 cd intentproof
 npm test # Runs all 16 unit tests (Firewall, Raw EVM Hex Decoder, x402 Guard) in ~200ms
@@ -58,8 +64,7 @@ npm test # Runs all 16 unit tests (Firewall, Raw EVM Hex Decoder, x402 Guard) in
 ### 1-Line `x402-guard` Middleware
 
 ```js
-import { wrapWithIntentProof } from "./src/x402-guard.js";
-import { sendKillSwitchAlert } from "./src/killswitch-bot.js";
+import { wrapWithIntentProof, sendKillSwitchAlert } from "intentproof-firewall";
 
 const guardedClient = wrapWithIntentProof(myX402Client, {
   dailyBudgetUsd: 2000,

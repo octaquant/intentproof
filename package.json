@@ -1,21 +1,52 @@
 {
-  "name": "intentproof",
+  "name": "intentproof-firewall",
   "version": "1.0.0",
-  "description": "Semantic Pre-Signing Firewall for AI Agents & Web3 Treasuries on Base & Solana",
+  "description": "Zero-dependency <200ms Semantic Pre-Signing Firewall & Raw EVM Hex Calldata Decoder for AI Agents (x402/SIWx) and Web3 Treasuries on Base, Ethereum & Solana.",
   "type": "module",
-  "main": "src/firewall.js",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./firewall": "./src/firewall.js",
+    "./x402-guard": "./src/x402-guard.js",
+    "./calldata-decoder": "./src/calldata-decoder.js",
+    "./threat-feed": "./src/threat-feed.js",
+    "./killswitch-bot": "./src/killswitch-bot.js"
+  },
+  "files": [
+    "src/",
+    "SPEC.md",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test test/*.test.js"
   },
   "keywords": [
     "web3",
     "security",
+    "firewall",
     "ai-agents",
-    "solana",
-    "base",
     "x402",
     "siwx",
-    "firewall"
+    "evm",
+    "calldata",
+    "permit2",
+    "solana",
+    "base",
+    "treasury",
+    "prompt-injection"
   ],
-  "license": "MIT"
+  "author": "Ravi Kumar Rai <ravirai561220@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://octaquant.github.io/intentproof/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/octaquant/intentproof.git"
+  },
+  "bugs": {
+    "url": "https://github.com/octaquant/intentproof/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
 }
