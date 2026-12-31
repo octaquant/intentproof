@@ -232,6 +232,27 @@
         }
       },
       {
+        name: "Raw EVM Hex (0x095ea7b3)",
+        data: {
+          tx: {
+            id: "tx-raw-hex-095ea7b3",
+            chain: "base",
+            to: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+            amountUsd: 10,
+            data: "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          intent: {
+            id: "x402-intent-hex-01",
+            protocol: "x402",
+            chain: "base",
+            allowedRecipient: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+            maxUsd: 100,
+            expiresAt: "2030-01-01T00:00:00.000Z",
+            signature: "0x9f8e7d6c5b4a3210fedcba9876543210"
+          }
+        }
+      },
+      {
         name: "Base Unlimited Approve",
         data: {
           tx: {
@@ -329,6 +350,18 @@
               findings.push({ code: "SOLANA_APPROVE_DRAIN_TRAP", severity: "CRITICAL", message: `Blocked unlimited Solana ${ix.type} delegation.` });
             }
           }
+        }
+      }
+
+      if (!tx.call && typeof tx.data === "string" && tx.data.startsWith("0x") && tx.data.length >= 10) {
+        const sel = tx.data.slice(0, 10).toLowerCase();
+        const body = tx.data.slice(10);
+        if (sel === "0x095ea7b3" && body.length >= 128) {
+          tx = { ...tx, call: { method: "approve", spender: "0x" + body.slice(24, 64), amount: BigInt("0x" + body.slice(64, 128)).toString() } };
+        } else if (sel === "0xa22cb465") {
+          tx = { ...tx, call: { method: "setApprovalForAll" } };
+        } else if (sel === "0xf2fde38b") {
+          tx = { ...tx, call: { method: "transferOwnership" } };
         }
       }
 

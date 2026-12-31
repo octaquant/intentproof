@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { inspectThreatIntel } from "./threat-feed.js";
+import { decodeEvmCalldata } from "./calldata-decoder.js";
 
 const MAX_UINT256 = (1n << 256n) - 1n;
 const UNLIMITED_THRESHOLD = 1n << 200n;
@@ -82,6 +83,14 @@ export function evaluateTransaction(tx, intent = null, policyOverrides = {}) {
   const policy = { ...DEFAULT_POLICY, ...policyOverrides };
   const findings = [];
   const nowMs = tx.evaluatedAt ? Date.parse(tx.evaluatedAt) : Date.now();
+
+  // Auto-decode raw EVM hex calldata (`tx.data`) if provided
+  if (!tx.call && typeof tx.data === "string" && tx.data.startsWith("0x")) {
+    const decoded = decodeEvmCalldata(tx.data);
+    if (decoded) {
+      tx = { ...tx, call: decoded };
+    }
+  }
 
   // 0. Shared Threat Intel & Prompt-Injection Drift Detection
   findings.push(...inspectThreatIntel(tx, intent));
