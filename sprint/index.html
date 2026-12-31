@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntentProof — 72-Hour Pre-Signing Hardening Sprint ($1,950 One-Time)</title>
+  <style>
+    :root {
+      --bg: #050811; --panel: #0c1324; --border: #1e293b; --text: #f8fafc;
+      --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0f1f3d 0%, var(--bg) 55%);
+      color: var(--text); line-height: 1.6; padding: 28px 16px 64px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; margin-bottom: 32px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #fff; }
+    .hero {
+      background: linear-gradient(145deg, #0c1830 0%, #090f1e 100%);
+      border: 1px solid #1d4ed8; border-radius: 18px; padding: 36px 28px; margin-bottom: 28px;
+      box-shadow: 0 24px 70px rgba(2, 132, 199, 0.16);
+    }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #050811; background: var(--green);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.18; margin-bottom: 14px; }
+    .sub { color: #cbd5e1; font-size: 16px; max-width: 760px; margin-bottom: 22px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-block; padding: 13px 22px; border-radius: 10px; font-weight: 800;
+      font-size: 14px; cursor: pointer; text-decoration: none; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #050811; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .btn-secondary:hover { background: #334155; }
+    .guarantee {
+      margin-top: 16px; font-size: 13px; color: #a7f3d0; background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 10px; padding: 10px 14px;
+    }
+    .section { margin-bottom: 28px; }
+    h2 { font-size: 20px; margin-bottom: 14px; color: #fff; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .card h3 { font-size: 15px; color: var(--accent); margin-bottom: 8px; }
+    .card p, .card li { font-size: 13.5px; color: #cbd5e1; }
+    .card ul { padding-left: 18px; }
+    .card li { margin-bottom: 6px; }
+    .calc-box {
+      background: linear-gradient(135deg, #0b1528 0%, #0d1f2d 100%);
+      border: 1px solid #0284c7; border-radius: 16px; padding: 24px;
+    }
+    .slider { width: 100%; margin: 14px 0; accent-color: var(--accent); }
+    .calc-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px;
+    }
+    .stat-tile {
+      background: #050811; border: 1px solid #1e293b; border-radius: 10px; padding: 14px;
+    }
+    .stat-label { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--green); margin-top: 4px; }
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(5, 8, 17, 0.82);
+      place-items: center; z-index: 999; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #0f172a; border: 1px solid #334155; border-radius: 16px; max-width: 500px;
+      width: 100%; padding: 24px;
+    }
+    .modal h3 { color: var(--accent); margin-bottom: 8px; }
+    .addr {
+      background: #050811; border: 1px solid #334155; border-radius: 8px; padding: 10px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: #a7f3d0; word-break: break-all; margin: 10px 0;
+    }
+    .modal input {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155;
+      background: #050811; color: #fff; margin-bottom: 10px; font-size: 13px;
+    }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="../">Intent<span>Proof</span> Security</a>
+      <div class="nav-links">
+        <a href="../">Live Sandbox</a>
+        <a href="../brochure/IntentProof-Enterprise-Brochure.html">Enterprise Brochure</a>
+        <a href="../partners/">20% USDC Partners</a>
+        <a href="https://github.com/octaquant/intentproof" target="_blank">GitHub (MIT)</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <span class="pill">72-Hour Turnaround • Fixed $1,950 One-Time • Zero Subscription Required</span>
+      <h1>Protect Your $1M–$50M AI Agent or Treasury Stack in 72 Hours — With a Merge-Ready PR</h1>
+      <p class="sub">
+        Don't wait 6 weeks for a $50,000 smart contract audit while your AI agents, x402 endpoints, or operational signers sit exposed to raw EVM hex drains (<code>0x095ea7b3</code>, <code>Permit2</code>, <code>Multicall</code>), Solana <code>SetAuthority</code> traps, and prompt-injection overrides.
+      </p>
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="openCheckout()">Book 72-Hour Sprint — $1,950 USDC</button>
+        <a class="btn btn-secondary" href="mailto:ravirai561220@gmail.com?subject=Free%20Pre-Signing%20Repo%20Risk%20Teardown&body=Hi%20Ravi%2C%0A%0APlease%20run%20a%20free%20pre-signing%20risk%20teardown%20on%20our%20repo%2Fendpoint%3A%0A%0ARepo%20%2F%20Project%20URL%3A%20%0AChain%20(Base%2FEVM%2FSolana)%3A%20">Request Free Repo Risk Teardown</a>
+      </div>
+      <div class="guarantee">
+        <strong>100% Zero-Risk Guarantee:</strong> If we don't uncover at least 2 concrete pre-signing / agentic drain risks OR deliver a passing, merge-ready IntentProof hardening PR within 72 hours, you pay <strong>$0</strong>.
+      </div>
+    </div>
+
+    <div class="section calc-box">
+      <h2>50x–10,000x Security ROI Calculator</h2>
+      <p style="font-size:13.5px;color:#cbd5e1;">Slide to your protocol treasury or AI-agent wallet TVL to compare a single operational drain against our $1,950 one-time Hardening Sprint:</p>
+      <input type="range" min="100000" max="25000000" step="100000" value="2000000" class="slider" id="tvlSlider" oninput="updateCalc()" />
+      <div class="calc-stats">
+        <div class="stat-tile">
+          <div class="stat-label">Protected Treasury / TVL</div>
+          <div class="stat-val" id="tvlOut" style="color:#38bdf8;">$2,000,000</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Hardening Sprint Cost</div>
+          <div class="stat-val" style="color:#f8fafc;">$1,950</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Protection-to-Cost Ratio</div>
+          <div class="stat-val" id="roiOut">1,025x</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>What You Receive in 72 Hours (Worth $15,000+ Standalone)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Day 1 — Deep Signing &amp; x402 Audit</h3>
+          <ul>
+            <li>Full inspection of agent signing paths, HTTP 402 handlers, and Safe/treasury tx builders.</li>
+            <li>Attack simulations: raw EVM hex <code>0x095ea7b3</code>, <code>Permit2</code>, <code>Multicall</code>, Solana <code>SetAuthority</code> &amp; <code>ApproveChecked</code>, prompt injection.</li>
+            <li>Written Executive &amp; Dev Risk Report (PDF).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Day 2 — Merge-Ready PR + Kill-Switch</h3>
+          <ul>
+            <li>Custom <code>wrapWithIntentProof()</code> + zero-dependency Raw EVM Hex Decoder integrated directly into your repo.</li>
+            <li>Automated unit test suite proving attacks are blocked in <code>&lt;200ms</code>.</li>
+            <li>Live 24/7 Telegram / Discord 1-Click Approve or Freeze Kill-Switch wired to your ops chat.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Day 3 — Red-Team Proof + 30d Cloud</h3>
+          <ul>
+            <li>Live testnet red-team proof video showing simulated drains blocked pre-sign.</li>
+            <li>CFO / Insurer-ready deterministic SHA-256 Receipts (<code>SPEC.md v1.0</code>).</li>
+            <li><strong>Bonus:</strong> 30 Days FREE Managed Cloud + Shared Drainer Feed ($999 value included).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Why Teams Pick This Over Traditional Audits or Static Caps</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Traditional Smart Contract Audit ($30K–$80K)</h3>
+          <p>Takes 4–6 weeks and only checks on-chain Solidity/Rust contracts — misses off-chain AI agent prompts, spoofed x402 endpoints, raw hex signing traps, and employee signing hijacks (~80% of 2026 losses).</p>
+        </div>
+        <div class="card">
+          <h3>IntentProof 72-Hour Hardening Sprint ($1,950)</h3>
+          <p>Closes the exact off-chain-to-on-chain signing gap in 72 hours with MIT open-source code you own forever, verifiable SHA-256 receipts for auditors/insurers, and zero vendor lock-in.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <h3>Book 72-Hour Hardening Sprint ($1,950 USDC)</h3>
+      <p style="font-size:13px;color:#cbd5e1;">Send <strong>$1,950 USDC</strong> on <strong>Base</strong> (recommended) or <strong>Ethereum Mainnet</strong>, then paste your tx hash + repo link to kick off Day 1 immediately.</p>
+      <div class="addr">0x469f43F70c49DfeeB89ac9846fde783cC129Ed56</div>
+      <input id="repoIn" placeholder="Your GitHub Repo or Project URL" />
+      <input id="txIn" placeholder="USDC Transaction Hash (0x...)" />
+      <div class="modal-actions">
+        <button class="btn btn-secondary" style="flex:1;padding:10px;" onclick="copyAddr()">Copy Address</button>
+        <button class="btn btn-primary" style="flex:1;padding:10px;" onclick="confirmBooking()">Confirm &amp; Start Day 1</button>
+        <button class="btn btn-secondary" style="padding:10px;" onclick="closeCheckout()">Close</button>
+      </div>
+      <div id="status" style="font-size:12px;color:#a7f3d0;margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const WALLET = "0x469f43F70c49DfeeB89ac9846fde783cC129Ed56";
+    function updateCalc() {
+      const tvl = Number(document.getElementById("tvlSlider").value);
+      document.getElementById("tvlOut").textContent = "$" + tvl.toLocaleString();
+      document.getElementById("roiOut").textContent = Math.round(tvl / 1950).toLocaleString() + "x";
+    }
+    function openCheckout() { document.getElementById("modal").classList.add("open"); }
+    function closeCheckout() { document.getElementById("modal").classList.remove("open"); }
+    function copyAddr() {
+      navigator.clipboard.writeText(WALLET);
+      document.getElementById("status").textContent = "Address copied! Send $1,950 USDC on Base or Ethereum.";
+    }
+    function confirmBooking() {
+      const repo = document.getElementById("repoIn").value.trim() || "(will share on reply)";
+      const tx = document.getElementById("txIn").value.trim() || "(attaching tx hash)";
+      const subj = encodeURIComponent("IntentProof 72-Hour Hardening Sprint Booking ($1,950 USDC)");
+      const body = encodeURIComponent(`Hi Ravi,\n\nWe just booked the 72-Hour Pre-Signing Hardening Sprint ($1,950 USDC).\n\nRepo / Project: ${repo}\nUSDC Tx Hash: ${tx}\n\nReady to start Day 1 audit!`);
+      window.location.href = `mailto:ravirai561220@gmail.com?subject=${subj}&body=${body}`;
+    }
+  </script>
+</body>
+</html>

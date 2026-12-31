@@ -89,8 +89,9 @@ const result = await guardedClient.pay(paymentRequest, signedIntent);
 
 ---
 
-## Try It Live, Start a Free 14-Day Pilot, or Earn 20% Recurring USDC
+## Try It Live, Book a 72-Hour Hardening Sprint, or Earn 20% Recurring USDC
 
+- **72-Hour Pre-Signing Hardening Sprint ($1,950 One-Time, Zero-Risk Guarantee):** https://octaquant.github.io/intentproof/sprint/ *(Full audit + merge-ready PR + 24/7 Telegram Kill-Switch + 30d Managed Cloud)*
 - **Live Interactive Sandbox (with Raw EVM Hex `0x095ea7b3` Attack Simulator):** https://octaquant.github.io/intentproof/
 - **Open Standard Specification (`SPEC.md` v1.0):** https://github.com/octaquant/intentproof/blob/main/SPEC.md
 - **Enterprise Security Brochure (with Direct USDC Checkout):** https://octaquant.github.io/intentproof/brochure/IntentProof-Enterprise-Brochure.html
