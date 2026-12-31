@@ -1,6 +1,6 @@
 {
   "name": "intentproof-firewall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency <200ms Semantic Pre-Signing Firewall & Raw EVM Hex Calldata Decoder for AI Agents (x402/SIWx) and Web3 Treasuries on Base, Ethereum & Solana.",
   "type": "module",
   "main": "src/index.js",
