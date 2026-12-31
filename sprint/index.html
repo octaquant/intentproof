@@ -108,17 +108,18 @@
     </div>
 
     <div class="hero">
-      <span class="pill">72-Hour Turnaround • Fixed $1,950 One-Time • Zero Subscription Required</span>
-      <h1>Protect Your $1M–$50M AI Agent or Treasury Stack in 72 Hours — With a Merge-Ready PR</h1>
+      <span class="pill">Express 24h Patch ($399) • Full 72h Hardening Sprint ($1,950) • Zero-Risk Guarantee</span>
+      <h1>Protect Your $1M–$50M AI Agent or Treasury Stack Before a Single Drain Hits Chain</h1>
       <p class="sub">
         Don't wait 6 weeks for a $50,000 smart contract audit while your AI agents, x402 endpoints, or operational signers sit exposed to raw EVM hex drains (<code>0x095ea7b3</code>, <code>Permit2</code>, <code>Multicall</code>), Solana <code>SetAuthority</code> traps, and prompt-injection overrides.
       </p>
       <div class="cta-row">
-        <button class="btn btn-primary" onclick="openCheckout()">Book 72-Hour Sprint — $1,950 USDC</button>
-        <a class="btn btn-secondary" href="mailto:ravirai561220@gmail.com?subject=Free%20Pre-Signing%20Repo%20Risk%20Teardown&body=Hi%20Ravi%2C%0A%0APlease%20run%20a%20free%20pre-signing%20risk%20teardown%20on%20our%20repo%2Fendpoint%3A%0A%0ARepo%20%2F%20Project%20URL%3A%20%0AChain%20(Base%2FEVM%2FSolana)%3A%20">Request Free Repo Risk Teardown</a>
+        <button class="btn btn-primary" onclick="openCheckout('Express 24h Repo Pre-Signing Diff & Patch', '399')">Express 24h Patch Report — $399 USDC</button>
+        <button class="btn btn-secondary" style="border-color:#22c55e;color:#a7f3d0;" onclick="openCheckout('72-Hour Full Pre-Signing Hardening Sprint', '1,950')">Full 72h Hardening Sprint — $1,950 USDC</button>
+        <a class="btn btn-secondary" href="mailto:ravirai561220@gmail.com?subject=Free%20Pre-Signing%20Repo%20Risk%20Teardown&body=Hi%20Ravi%2C%0A%0APlease%20run%20a%20free%20pre-signing%20risk%20teardown%20on%20our%20repo%2Fendpoint%3A%0A%0ARepo%20%2F%20Project%20URL%3A%20%0AChain%20(Base%2FEVM%2FSolana)%3A%20">Free Repo Teardown</a>
       </div>
       <div class="guarantee">
-        <strong>100% Zero-Risk Guarantee:</strong> If we don't uncover at least 2 concrete pre-signing / agentic drain risks OR deliver a passing, merge-ready IntentProof hardening PR within 72 hours, you pay <strong>$0</strong>.
+        <strong>100% Zero-Risk 7-Day Guarantee:</strong> If we don't uncover concrete pre-signing / agentic drain risks AND deliver actionable, staging-ready patches within 24h (Express) or a merge-ready PR + Telegram Kill-Switch within 72h (Full Sprint), you pay <strong>$0</strong> (100% USDC refund).
       </div>
     </div>
 
@@ -189,14 +190,14 @@
 
   <div class="modal-backdrop" id="modal">
     <div class="modal">
-      <h3>Book 72-Hour Hardening Sprint ($1,950 USDC)</h3>
-      <p style="font-size:13px;color:#cbd5e1;">Send <strong>$1,950 USDC</strong> on <strong>Base</strong> (recommended) or <strong>Ethereum Mainnet</strong>, then paste your tx hash + repo link to kick off Day 1 immediately.</p>
+      <h3 id="modalTitle">Book 72-Hour Hardening Sprint ($1,950 USDC)</h3>
+      <p id="modalDesc" style="font-size:13px;color:#cbd5e1;">Send USDC on <strong>Base</strong> (recommended) or <strong>Ethereum Mainnet</strong>, then paste your tx hash + repo link to kick off immediately.</p>
       <div class="addr">0x469f43F70c49DfeeB89ac9846fde783cC129Ed56</div>
       <input id="repoIn" placeholder="Your GitHub Repo or Project URL" />
       <input id="txIn" placeholder="USDC Transaction Hash (0x...)" />
       <div class="modal-actions">
         <button class="btn btn-secondary" style="flex:1;padding:10px;" onclick="copyAddr()">Copy Address</button>
-        <button class="btn btn-primary" style="flex:1;padding:10px;" onclick="confirmBooking()">Confirm &amp; Start Day 1</button>
+        <button class="btn btn-primary" style="flex:1;padding:10px;" onclick="confirmBooking()">Confirm &amp; Start Immediately</button>
         <button class="btn btn-secondary" style="padding:10px;" onclick="closeCheckout()">Close</button>
       </div>
       <div id="status" style="font-size:12px;color:#a7f3d0;margin-top:8px;"></div>
@@ -205,22 +206,30 @@
 
   <script>
     const WALLET = "0x469f43F70c49DfeeB89ac9846fde783cC129Ed56";
+    let chosenPlan = "72-Hour Full Pre-Signing Hardening Sprint";
+    let chosenPrice = "1,950";
     function updateCalc() {
       const tvl = Number(document.getElementById("tvlSlider").value);
       document.getElementById("tvlOut").textContent = "$" + tvl.toLocaleString();
       document.getElementById("roiOut").textContent = Math.round(tvl / 1950).toLocaleString() + "x";
     }
-    function openCheckout() { document.getElementById("modal").classList.add("open"); }
+    function openCheckout(plan, price) {
+      chosenPlan = plan || "72-Hour Full Pre-Signing Hardening Sprint";
+      chosenPrice = price || "1,950";
+      document.getElementById("modalTitle").textContent = `Book ${chosenPlan} ($${chosenPrice} USDC)`;
+      document.getElementById("modalDesc").innerHTML = `Send <strong>$${chosenPrice} USDC</strong> on <strong>Base</strong> (recommended) or <strong>Ethereum Mainnet</strong>, then paste your tx hash + repo link to kick off immediately.`;
+      document.getElementById("modal").classList.add("open");
+    }
     function closeCheckout() { document.getElementById("modal").classList.remove("open"); }
     function copyAddr() {
       navigator.clipboard.writeText(WALLET);
-      document.getElementById("status").textContent = "Address copied! Send $1,950 USDC on Base or Ethereum.";
+      document.getElementById("status").textContent = `Address copied! Send $${chosenPrice} USDC on Base or Ethereum.`;
     }
     function confirmBooking() {
       const repo = document.getElementById("repoIn").value.trim() || "(will share on reply)";
       const tx = document.getElementById("txIn").value.trim() || "(attaching tx hash)";
-      const subj = encodeURIComponent("IntentProof 72-Hour Hardening Sprint Booking ($1,950 USDC)");
-      const body = encodeURIComponent(`Hi Ravi,\n\nWe just booked the 72-Hour Pre-Signing Hardening Sprint ($1,950 USDC).\n\nRepo / Project: ${repo}\nUSDC Tx Hash: ${tx}\n\nReady to start Day 1 audit!`);
+      const subj = encodeURIComponent(`IntentProof Booking: ${chosenPlan} ($${chosenPrice} USDC)`);
+      const body = encodeURIComponent(`Hi Ravi,\n\nWe just booked ${chosenPlan} ($${chosenPrice} USDC).\n\nRepo / Project: ${repo}\nUSDC Tx Hash: ${tx}\n\nReady to kick off!`);
       window.location.href = `mailto:ravirai561220@gmail.com?subject=${subj}&body=${body}`;
     }
   </script>
